@@ -1,0 +1,39 @@
+<table class="input-table" border="1">
+    <tr>
+      <td><strong>Name</strong></td>
+      <td><input type="text" [(ngModel)]="name" name="name" /></td>
+    </tr>
+    <tr>
+      <td><strong>ID</strong></td>
+      <td><input type="text" [(ngModel)]="empId" name="empId" /></td>
+    </tr>
+    <tr>
+      <td><strong>Salary</strong></td>
+      <td><input type="number" [(ngModel)]="salary" name="salary" /></td>
+    </tr>
+    <tr>
+      <td><strong>Designation</strong></td>
+      <td><input type="text" [(ngModel)]="designation" name="designation" /></td>
+    </tr>
+  </table>
+  <button (click)="submitForm()">Submit</button>
+  
+  <div *ngIf="submitted">
+    <h3>Data</h3>
+    <table border="1">
+      <tr>
+        <th>Name</th>
+        <th>ID</th>
+        <th>Salary</th>
+        <th>Designation</th>
+      </tr>
+      <tr>
+        <td>{{ name }}</td>
+        <td>{{ empId }}</td>
+        <td>{{ salary | currency }}</td>
+        <td>{{ designation }}</td>
+      </tr>
+    </table>
+  
+    <button (click)="confirmData()">Confirm</button>
+  

@@ -1,0 +1,30 @@
+<h3>Add New Employee</h3>
+<form (ngSubmit)="addEmployee()">
+  <label>ID:</label>
+  <input type="number" [(ngModel)]="newEmp.id" name="id" required><br><br>
+
+  <label>Name:</label>
+  <input type="text" [(ngModel)]="newEmp.name" name="name" required><br><br>
+
+  <label>Department:</label>
+  <input type="text" [(ngModel)]="newEmp.department" name="department" required><br><br>
+
+  <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<h3>Employee List</h3>
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>ID</th>
+    <th>Department</th>
+  </tr>
+  <tr *ngFor="let item of emp">
+    <td>{{ item.name }}</td>
+    <td>{{ item.id }}</td>
+    <td>{{ item.department }}</td>
+  </tr>
+</table>
+

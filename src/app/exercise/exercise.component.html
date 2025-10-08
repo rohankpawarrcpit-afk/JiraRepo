@@ -1,0 +1,80 @@
+<select (change)="changePhone($any($event.target).value)">
+  <option *ngFor="let role of roles" [value]="role">
+    {{ role }}
+  </option>
+</select>
+
+<div [ngSwitch]="selectedRole">
+  <div *ngSwitchCase="'Developer'">
+    <p>You selected <b>Developer</b></p>
+    <select (change)="developerAction($any($event.target).value)">
+      <option *ngFor="let action of developerActions" [value]="action">
+        {{ action }}
+      </option>
+    </select>
+    <p>Selected action: {{ selectedDeveloperAction }}</p>
+  </div>
+
+  <div *ngSwitchCase="'Tester'">
+    <p>You selected <b>Tester</b></p>
+    <select (change)="testerAction($any($event.target).value)">
+      <option *ngFor="let action of testerActions" [value]="action">
+        {{ action }}
+      </option>
+    </select>
+    <p>Selected action: {{ selectedTesterAction }}</p>
+  </div>
+
+  <div *ngSwitchCase="'Architect'">
+    <p>You selected <b>Architect</b></p>
+    <select (change)="architectAction($any($event.target).value)">
+      <option *ngFor="let action of architectActions" [value]="action">
+        {{ action }}
+      </option>
+    </select>
+    <p>Selected action: {{ selectedArchitectAction }}</p>
+  </div>
+
+  <div *ngSwitchCase="'Designer'">
+    <p>You selected <b>Designer</b></p>
+    <select (change)="designerAction($any($event.target).value)">
+      <option *ngFor="let action of designerActions" [value]="action">
+        {{ action }}
+      </option>
+    </select>
+    <p>Selected action: {{ selectedDesignerAction }}</p>
+  </div>
+
+  <div *ngSwitchCase="'Other'">
+    <p>You selected <b>Other</b></p>
+    <select (change)="otherAction($any($event.target).value)">
+      <option *ngFor="let action of otherActions" [value]="action">
+        {{ action }}
+      </option>
+    </select>
+    <p>Selected action: {{ selectedOtherAction }}</p>
+  </div>
+
+  <p *ngSwitchDefault>Please select a valid role.</p>
+</div>
+
+<h2>Student List</h2>
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; text-align: left;">
+    <thead style="background-color: #f2f2f2;">
+      <tr>
+        <th>Srl No</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Grade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of Std_list" 
+          [ngStyle]="getStyle(student.Grade)">
+        <td>{{ student.SrlNo }}</td>
+        <td>{{ student.Name }}</td>
+        <td>{{ student.Course }}</td>
+        <td>{{ student.Grade }}</td>
+      </tr>
+    </tbody>
+   </table>

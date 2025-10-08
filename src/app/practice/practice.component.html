@@ -1,0 +1,39 @@
+<form>
+    <div>
+      <table border="2">
+        <tr>
+          <td>Name:</td>
+          <td><input [(ngModel)]="emp.name" name="name" type="text"></td>
+        </tr>
+        <tr>
+          <td>Email:</td>
+          <td><input [(ngModel)]="emp.email" name="email" type="text"></td>
+        </tr>
+        <tr>
+          <td>Age:</td>
+          <td><input [(ngModel)]="emp.age" name="age" type="text"></td>
+        </tr>
+      </table>
+  
+      <br>
+      <button type="submit" (click)="submit()">Submit Here</button>
+    </div>
+  
+    <div *ngIf="isSubmitted">
+      <table border="2">
+        <tr>
+          <td>Name</td>
+          <td>Email</td>
+          <td>Age</td>
+        </tr>
+        <tr>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.age }}</td>
+        </tr>
+      </table>
+      <br>
+      <button type="submit" (click)="confirm()">Confirm</button>
+    </div>
+  </form>
+  

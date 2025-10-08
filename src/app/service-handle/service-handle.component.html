@@ -1,0 +1,113 @@
+<!-- 
+<div>   
+    <h2>Employee Form</h2>   <table border="1">  
+     <tr>   <td>Employee Name</td>   
+        <td><input type="text" [(ngModel)]="model.name" /></td>  </tr>  
+     <tr> <td>City</td>   
+         <td><input type="text" [(ngModel)]="model.city" /></td>  </tr>  
+     <tr> <td></td> <td><input type="button" value="Submit" (click)="submit()" />     
+      <input type="button" value="Reset" (click)="reset()" /></td></tr> </table>  
+    <h3>Employee Details</h3>  
+    <div><div>
+        <div>  
+         <table border="1">  
+            <thead><tr><th> <span>Employee's Name</span> </th>
+                   <th> <span>City</span></th></tr></thead>
+            <tbody> <tr *ngFor="let item of source; let i=index">  
+                    <td><span>{{item.name}}</span></td>   
+                    <td><span>{{item.city}}</span></td>  </tr>  
+           </tbody>  </table>  </div>  
+       </div>
+    </div> 
+</div>  -->
+
+
+<!-- Product Service
+<h2>Product List</h2>
+    <ul>
+      <li *ngFor="let p of products">
+        <br><br>
+        
+        <img style="width: 100px;" [src]=p.image>
+        <br>
+        {{ p.title }} - {{ p.price }}
+        <br>
+        {{p | json}} <br>
+        <hr>
+      </li>
+    </ul>
+  -->
+
+  <table style="width: 100%; height: 100vh; border-collapse: collapse;">
+    <tr>
+ 
+      <td rowspan="2" style="width: 50%; vertical-align: top; border: 1px solid #ccc; padding: 10px;">
+        <h3>Login Instructions</h3>
+        <p>Use your <strong>username</strong> and <strong>email</strong> to log in. These are fetched from the employee list.</p>
+      </td>
+ 
+ 
+      <td style="width: 50%; vertical-align: top; border: 1px solid #ccc; padding: 10px;">
+        <h3>Login Form</h3>
+        <form (ngSubmit)="verify(username, password)">
+          <label>Username: <input [(ngModel)]="username" name="username" required /></label><br /><br />
+          <label>Password (Email): <input [(ngModel)]="password" name="password" required /></label><br /><br />
+          <button type="submit">Login</button>
+          <button (click)="logout()" type="submit">Logout</button>
+        </form>
+ 
+        <div *ngIf="emp && !flagLogout">
+          <h4> Employee Found</h4>
+          <p><strong>ID:</strong> {{ emp.id }}</p>
+          <p><strong>Name:</strong> {{ emp.name }}</p>
+          <p><strong>Email:</strong> {{ emp.email }}</p>
+          <p><strong>Website:</strong> {{ emp.website }}</p>
+        </div>
+        <div *ngIf="flagLogout">
+          Logout Success
+        </div>
+        <div *ngIf="!emp">
+          <h3>Not Found</h3>
+        </div>
+      </td>
+    </tr>
+ 
+    <tr>
+      <td style="vertical-align: top; border: 1px solid #ccc; padding: 10px;">
+        <h3>Advertisements</h3>
+        <div *ngIf="emp && !flagLogout">
+          <p>Welcome, <strong>{{ emp.username }}</strong>! Your email is <strong>{{ emp.email }}</strong>.</p>
+        </div>
+        <div *ngIf="!emp">
+          <p>Please log in .</p>
+        </div>
+      </td>
+    </tr>
+  </table>
+ 
+  
+
+  <button (click)="loadEmpTable()" type="submit" [disabled]="!emp">Load Employee Table</button>
+
+  <button (click)="resetTable()" type="submit">Reset Table</button>
+  <div *ngIf="employee.length">
+    <h3>Employee List</h3>
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Website</th>
+      </tr>
+      <tr *ngFor="let emp of employee">
+        <td>{{ emp.id }}</td>
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.username }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.website }}</td>
+      </tr>
+    </table>
+  </div>
+ 
+ 
